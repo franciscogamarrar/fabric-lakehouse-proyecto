@@ -1,0 +1,449 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "GetMetadata",
+        "typeProperties": {
+          "datasetSettings": {
+            "type": "Binary",
+            "typeProperties": {
+              "location": {
+                "type": "LakehouseLocation",
+                "folderPath": "smart-device/bronze-data/bronze-data",
+                "fileName": {
+                  "value": "@pipeline().parameters.p_file_date",
+                  "type": "Expression"
+                }
+              }
+            },
+            "linkedService": {
+              "name": "lh_bronze",
+              "properties": {
+                "type": "Lakehouse",
+                "typeProperties": {
+                  "artifactId": "d9856069-6996-94f4-49af-7cd31eabca17",
+                  "workspaceId": "00000000-0000-0000-0000-000000000000",
+                  "rootFolder": "Files"
+                },
+                "annotations": []
+              }
+            },
+            "annotations": []
+          },
+          "fieldList": [
+            "exists"
+          ],
+          "storeSettings": {
+            "type": "LakehouseReadSettings",
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {
+            "type": "BinaryReadSettings"
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Get Folder Details",
+        "dependsOn": []
+      },
+      {
+        "type": "IfCondition",
+        "typeProperties": {
+          "expression": {
+            "value": "@activity('Get Folder Details').output.exists",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "4c05104a-6325-91c3-482f-92dab30c3e9a",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_enviroment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Device File",
+              "dependsOn": []
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "e8a2bd80-dc39-a40b-4973-6bc4728a1713",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_environment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Model File",
+              "dependsOn": [
+                {
+                  "activity": "Ingest Device File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "f59aae9a-4f02-8497-4e3e-4301bd02177c",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_environment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 59,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Brand File",
+              "dependsOn": [
+                {
+                  "activity": "Ingest Model File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "88e33f7c-c78a-88c8-443d-f76495bd8d4f",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_environment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Operation System File",
+              "dependsOn": [
+                {
+                  "activity": "Ingest Category File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "bcdd3dfe-6c85-bc54-4d35-2431829c5207",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_environment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Category File",
+              "dependsOn": [
+                {
+                  "activity": "Ingest Brand File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "cab7b1d4-bc54-baa1-42a3-96576b7f9bcc",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_environment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Camera File",
+              "dependsOn": [
+                {
+                  "activity": "Ingest Operation System File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "c8709fbf-b877-ab3a-43ca-bdb0f1d0b430",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_environment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Physical Spec File",
+              "dependsOn": [
+                {
+                  "activity": "Ingest Camera File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "34c3a8f1-feda-8555-49aa-ba1b999afc80",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_environment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Display File",
+              "dependsOn": [
+                {
+                  "activity": "Ingest Physical Spec File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "3f8dfa80-87d9-841b-4774-94626f5d2784",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "p_file_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_file_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "p_environment": {
+                    "value": {
+                      "value": "@pipeline().parameters.p_environment",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 60,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Ingest Connectivity File",
+              "dependsOn": [
+                {
+                  "activity": "Ingest Display File",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "6c2bb586-0477-b094-40dd-1be84a898607",
+                "workspaceId": "00000000-0000-0000-0000-000000000000"
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "Email Error",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "If folder exist",
+        "dependsOn": [
+          {
+            "activity": "Get Folder Details",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "p_file_date": {
+        "type": "string",
+        "defaultValue": "2025-07-07"
+      },
+      "p_environment": {
+        "type": "string",
+        "defaultValue": "Development"
+      }
+    }
+  }
+}

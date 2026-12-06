@@ -1,0 +1,29 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "03-trasformation_table_conectivity",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "connectivity": {
+      "queryId": "15eb48c3-4bb7-4829-bdd6-bca1b6cae2ec",
+      "queryName": "connectivity",
+      "loadEnabled": false
+    },
+    "connectivity_DataDestination": {
+      "queryId": "4860ef26-ba01-4108-aa1a-3a359cf1ee62",
+      "queryName": "connectivity_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"84a566d5-0f0c-45a1-b859-8fea1d5f44ab\",\"DatasourceId\":\"1994e020-291d-4ed9-9611-3c3b9b564844\"}"
+    }
+  ]
+}

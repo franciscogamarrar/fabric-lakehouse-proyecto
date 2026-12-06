@@ -1,0 +1,29 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "01-trasnformation_table_brand",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "brand": {
+      "queryId": "466ded0e-bfd7-4f10-8172-d3fb710eb3d3",
+      "queryName": "brand",
+      "loadEnabled": false
+    },
+    "brand_DataDestination": {
+      "queryId": "3d3c971f-0637-43c5-a6f6-39968b5c8745",
+      "queryName": "brand_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"84a566d5-0f0c-45a1-b859-8fea1d5f44ab\",\"DatasourceId\":\"1994e020-291d-4ed9-9611-3c3b9b564844\"}"
+    }
+  ]
+}

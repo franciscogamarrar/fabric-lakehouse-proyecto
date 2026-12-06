@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "01-trasnformation_table_brand"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6a4bde1b-0a50-ad95-4f20-3e4543d0e070"
+  }
+}

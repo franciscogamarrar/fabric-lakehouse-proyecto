@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "02-trasformation_table_camera"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "07fb7ae8-c8d1-9e9a-48c3-1428b44673f1"
+  }
+}

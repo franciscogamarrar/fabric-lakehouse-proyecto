@@ -1,0 +1,110 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {
+            "p_file_date": {
+              "value": "@pipeline().parameters.p_file_date",
+              "type": "Expression"
+            },
+            "p_environment": {
+              "value": "@pipeline().parameters.p_environment",
+              "type": "Expression"
+            }
+          },
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "8cacf56c-06dc-b776-489d-cafb67fb27c3",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "2d4c4160-147f-47ce-9a2a-e78c1a9fd067"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Invoke Ingestion",
+        "dependsOn": []
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {},
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "ba3e0a46-aa1d-92d1-4dfa-5001534fb5fe",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "2d4c4160-147f-47ce-9a2a-e78c1a9fd067"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Invoke Trasformation",
+        "dependsOn": [
+          {
+            "activity": "Invoke Ingestion",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "InvokePipeline",
+        "typeProperties": {
+          "parameters": {
+            "p_date": {
+              "value": "@pipeline().parameters.p_file_date",
+              "type": "Expression"
+            }
+          },
+          "waitOnCompletion": true,
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "pipelineId": "a17ac2c0-a101-aaf0-432a-f21fd737e5b6",
+          "operationType": "InvokeFabricPipeline"
+        },
+        "externalReferences": {
+          "connection": "2d4c4160-147f-47ce-9a2a-e78c1a9fd067"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "Invoke Analyze",
+        "dependsOn": [
+          {
+            "activity": "Invoke Trasformation",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {
+      "p_file_date": {
+        "type": "string",
+        "defaultValue": "2025-07-14"
+      },
+      "p_environment": {
+        "type": "string",
+        "defaultValue": "Development"
+      }
+    }
+  }
+}

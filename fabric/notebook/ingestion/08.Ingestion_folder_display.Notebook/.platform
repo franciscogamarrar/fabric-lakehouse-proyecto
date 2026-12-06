@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "08.Ingestion_folder_display"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "34c3a8f1-feda-8555-49aa-ba1b999afc80"
+  }
+}

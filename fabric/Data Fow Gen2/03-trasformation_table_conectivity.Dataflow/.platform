@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "03-trasformation_table_conectivity"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0af070a9-f717-970d-43de-d12de263808c"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "01.Trasformation_table_category"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cdb99955-3c9e-85bf-4dad-b94092e296c0"
+  }
+}

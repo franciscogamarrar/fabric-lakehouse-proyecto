@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "cp_smart_device"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "74284cf9-4d1c-8af0-4f01-0b9983b9d192"
+  }
+}

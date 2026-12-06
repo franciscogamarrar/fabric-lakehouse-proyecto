@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "wh_smart_device",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "27fa8979-08bf-8015-4212-1b5b1a3683b3"
+  }
+}

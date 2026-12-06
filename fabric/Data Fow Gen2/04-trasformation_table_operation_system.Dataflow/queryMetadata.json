@@ -1,0 +1,29 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "04-trasformation_table_operation_system",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "oprating_system": {
+      "queryId": "96b09d80-a68c-4907-ad1f-7e395c1c93d3",
+      "queryName": "oprating_system",
+      "loadEnabled": false
+    },
+    "oprating_system_DataDestination": {
+      "queryId": "6e1d257b-ff3e-4349-bcc9-c98b5c5a6e3e",
+      "queryName": "oprating_system_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"84a566d5-0f0c-45a1-b859-8fea1d5f44ab\",\"DatasourceId\":\"1994e020-291d-4ed9-9611-3c3b9b564844\"}"
+    }
+  ]
+}

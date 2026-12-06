@@ -1,0 +1,14 @@
+[
+  {
+    "name": "smart-device",
+    "path": "/Files",
+    "target": {
+      "type": "AdlsGen2",
+      "adlsGen2": {
+        "connectionId": "21ebd923-52c4-46a5-b538-10abd4d5f060",
+        "location": "https://adlsdemogamard.dfs.core.windows.net",
+        "subpath": "/smart-device"
+      }
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "PL_analyze_smart_device"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a17ac2c0-a101-aaf0-432a-f21fd737e5b6"
+  }
+}
