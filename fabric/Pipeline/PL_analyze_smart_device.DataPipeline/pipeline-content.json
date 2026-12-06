@@ -184,8 +184,29 @@
         ]
       },
       "v_incremental_load": {
-        "type": "String",
-        "defaultValue": "[     {         \"p_lh_name\": \"lh_gold\",         \"p_schema\": \"dbo\",         \"p_table\": \"fact_device\"     },     {         \"p_lh_name\": \"lh_gold\",         \"p_schema\": \"dbo\",         \"p_table\": \"dim_model\"     },     {         \"p_lh_name\": \"lh_gold\",         \"p_schema\": \"dbo\",         \"p_table\": \"dim_display\"     },     {         \"p_lh_name\": \"lh_gold\",         \"p_schema\": \"dbo\",         \"p_table\": \"dim_physical_spec\"     } ]"
+        "type": "Array",
+        "defaultValue": [
+          {
+            "p_lh_name": "lh_gold",
+            "p_schema": "dbo",
+            "p_table": "fact_device"
+          },
+          {
+            "p_lh_name": "lh_gold",
+            "p_schema": "dbo",
+            "p_table": "dim_model"
+          },
+          {
+            "p_lh_name": "lh_gold",
+            "p_schema": "dbo",
+            "p_table": "dim_display"
+          },
+          {
+            "p_lh_name": "lh_gold",
+            "p_schema": "dbo",
+            "p_table": "dim_physical_spec"
+          }
+        ]
       }
     }
   }
