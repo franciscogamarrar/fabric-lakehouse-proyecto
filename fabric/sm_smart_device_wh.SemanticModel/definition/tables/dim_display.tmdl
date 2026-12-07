@@ -1,0 +1,85 @@
+table dim_display
+	lineageTag: b824b137-b06a-4d34-b478-9edfde36dc9e
+	sourceLineageTag: [dbo].[dim_display]
+
+	column Display_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2d7e992a-7c9c-43df-863c-ffdabc0433ad
+		sourceLineageTag: Display_ID
+		summarizeBy: none
+		sourceColumn: Display_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column resolution
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ee406ad4-a291-4712-a0ae-2d3ca2f7fe7d
+		sourceLineageTag: resolution
+		summarizeBy: none
+		sourceColumn: resolution
+
+		annotation SummarizationSetBy = Automatic
+
+	column color_depth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 1eae1295-5e1c-4e16-9a9c-57f5e6e568c9
+		sourceLineageTag: color_depth
+		summarizeBy: none
+		sourceColumn: color_depth
+
+		annotation SummarizationSetBy = Automatic
+
+	column illumation
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d394c4ea-715d-47ca-a1da-543afc034ef6
+		sourceLineageTag: illumation
+		summarizeBy: none
+		sourceColumn: illumation
+
+		annotation SummarizationSetBy = Automatic
+
+	column refresh_rate
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ea8d1e2a-80f4-4db9-bcf9-065630e53f29
+		sourceLineageTag: refresh_rate
+		summarizeBy: none
+		sourceColumn: refresh_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ingestion_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 079ba9f0-0f47-4dc1-8372-eb270b659482
+		sourceLineageTag: Ingestion_date
+		summarizeBy: none
+		sourceColumn: Ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_date
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b4628c63-3ed8-418e-a0ed-1b3264de71e6
+		sourceLineageTag: file_date
+		summarizeBy: none
+		sourceColumn: file_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_display = entity
+		mode: directLake
+		source
+			entityName: dim_display
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

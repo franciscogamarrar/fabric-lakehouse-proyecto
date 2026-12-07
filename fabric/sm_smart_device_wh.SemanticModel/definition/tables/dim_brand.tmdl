@@ -1,0 +1,75 @@
+table dim_brand
+	lineageTag: 04c44bd4-02cd-4f77-972e-a1ed4b3903e0
+	sourceLineageTag: [dbo].[dim_brand]
+
+	column Brand_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8c4255d4-56d7-4190-aa73-7d98f7df4ce2
+		sourceLineageTag: Brand_ID
+		summarizeBy: none
+		sourceColumn: Brand_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 236be02c-2617-446d-99ea-b2c5fdc7c228
+		sourceLineageTag: brand
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hardware_Designer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6be4c48b-375a-4855-888f-64a91d40b0d7
+		sourceLineageTag: Hardware_Designer
+		summarizeBy: none
+		sourceColumn: Hardware_Designer
+
+		annotation SummarizationSetBy = Automatic
+
+	column manufacturer
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 89066844-abd1-442b-934f-5ff1be8dd67d
+		sourceLineageTag: manufacturer
+		summarizeBy: none
+		sourceColumn: manufacturer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ingestion_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: acb88343-8b8c-48e8-b735-68052062a5f4
+		sourceLineageTag: Ingestion_date
+		summarizeBy: none
+		sourceColumn: Ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_date
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dde3d951-fc40-4e32-a3ec-4dbfc972f2c8
+		sourceLineageTag: file_date
+		summarizeBy: none
+		sourceColumn: file_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_brand = entity
+		mode: directLake
+		source
+			entityName: dim_brand
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

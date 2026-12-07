@@ -1,0 +1,95 @@
+table dim_connectivity
+	lineageTag: 5d961daf-96b0-45a4-a8ea-16945a7faa60
+	sourceLineageTag: [dbo].[dim_connectivity]
+
+	column Connectivity_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d23ac472-01d3-425d-82bc-b1d40f9e78b8
+		sourceLineageTag: Connectivity_ID
+		summarizeBy: none
+		sourceColumn: Connectivity_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column usb
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: bcc65866-a2c2-4cc8-a967-bda31bff7f5e
+		sourceLineageTag: usb
+		summarizeBy: none
+		sourceColumn: usb
+
+		annotation SummarizationSetBy = Automatic
+
+	column usb_connector
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 9fac7ce5-28e3-4bbe-983d-5e17cc6dfca4
+		sourceLineageTag: usb_connector
+		summarizeBy: none
+		sourceColumn: usb_connector
+
+		annotation SummarizationSetBy = Automatic
+
+	column Bluetooth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3a3268e3-60ce-4afe-8b71-a09dd8cabf22
+		sourceLineageTag: Bluetooth
+		summarizeBy: none
+		sourceColumn: Bluetooth
+
+		annotation SummarizationSetBy = Automatic
+
+	column nfc
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f2577770-14f8-487a-adec-b74549932a2b
+		sourceLineageTag: nfc
+		summarizeBy: none
+		sourceColumn: nfc
+
+		annotation SummarizationSetBy = Automatic
+
+	column sim_card_slot
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 2098de90-b9a4-47de-9de7-cab536cdcca3
+		sourceLineageTag: sim_card_slot
+		summarizeBy: none
+		sourceColumn: sim_card_slot
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ingestion_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 91faa8ca-5b3e-4bbe-8cdb-66bc1d574267
+		sourceLineageTag: Ingestion_date
+		summarizeBy: none
+		sourceColumn: Ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_date
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 12dd96ca-8137-4479-a96b-7fea373aeec0
+		sourceLineageTag: file_date
+		summarizeBy: none
+		sourceColumn: file_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_connectivity = entity
+		mode: directLake
+		source
+			entityName: dim_connectivity
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

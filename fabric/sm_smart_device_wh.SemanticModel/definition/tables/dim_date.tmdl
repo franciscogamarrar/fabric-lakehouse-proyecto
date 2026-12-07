@@ -1,0 +1,142 @@
+table dim_date
+	lineageTag: f182c09e-679d-453d-b795-0b14f944e0b9
+	sourceLineageTag: [dbo].[dim_date]
+
+	column fecha
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 62d77ffd-2778-477e-8216-3a7931a80149
+		sourceLineageTag: fecha
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_id
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a1fb384c-f15e-432f-9c56-28197862b868
+		sourceLineageTag: date_id
+		summarizeBy: none
+		sourceColumn: date_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 81566fe5-663f-476d-a1b8-eacd32f7cca9
+		sourceLineageTag: anio
+		summarizeBy: none
+		sourceColumn: anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bf573832-3881-47c5-b789-4676e8e09762
+		sourceLineageTag: trimestre
+		summarizeBy: none
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: da27044e-68dc-40aa-848b-f013bf9100b6
+		sourceLineageTag: mes
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_mes
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: d1610e94-b7f5-4127-8aed-97309a876f20
+		sourceLineageTag: nombre_mes
+		summarizeBy: none
+		sourceColumn: nombre_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column anio_mes
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: b17f272c-82e6-4b53-82a6-236a69762ccb
+		sourceLineageTag: anio_mes
+		summarizeBy: none
+		sourceColumn: anio_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column semana_anio
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6746a0c0-85bf-4a17-9779-e347ab950b06
+		sourceLineageTag: semana_anio
+		summarizeBy: none
+		sourceColumn: semana_anio
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b5dce9ad-b924-4a59-9af7-7bb3df62d7b7
+		sourceLineageTag: dia
+		summarizeBy: none
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 34fd500c-7059-445d-a1da-027c520e1560
+		sourceLineageTag: dia_semana
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre_dia
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 47c67d42-7021-42f7-8598-75aef47f11a9
+		sourceLineageTag: nombre_dia
+		summarizeBy: none
+		sourceColumn: nombre_dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column es_fin_semana
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 1801f693-b45f-487d-9d5a-8f6fa886f8e3
+		sourceLineageTag: es_fin_semana
+		summarizeBy: none
+		sourceColumn: es_fin_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

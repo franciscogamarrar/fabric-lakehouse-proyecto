@@ -43,7 +43,7 @@ def registrar_log(tabla_output):
         F.col("operationMetrics")["numOutputRows"].alias("filas_escritas")
     )
 
-    resumen.write.format("delta").mode("append").saveAsTable("lh_gold.dbo.log_cargas")
+    resumen.write.format("delta").mode("append").option("overwriteSchema", "true").saveAsTable("lh_gold.dbo.log_cargas")
     display(resumen)
 
 
@@ -67,7 +67,7 @@ def cargar_tabla(df_input, tabla_output, claves, col_orden=None, cols_cambio=Non
 
     # 4. Primera vez: creo la tabla
     if not spark.catalog.tableExists(tabla_output):
-        writer = df_output.write.format("delta").mode("overwrite")
+        writer = df_output.write.format("delta").mode("overwrite").option("overwriteSchema", "true")
         if col_particion:
             writer = writer.partitionBy(col_particion)
         writer.saveAsTable(tabla_output)

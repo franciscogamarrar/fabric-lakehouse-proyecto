@@ -1,0 +1,85 @@
+table log_cargas
+	lineageTag: e499c2ac-6ae4-4fe6-9fd7-39d327bf7a58
+	sourceLineageTag: [dbo].[log_cargas]
+
+	column tabla
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 4b0a09fb-9b34-4f17-bc27-74e2ec9a7338
+		sourceLineageTag: tabla
+		summarizeBy: none
+		sourceColumn: tabla
+
+		annotation SummarizationSetBy = Automatic
+
+	column version
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 2d578c7f-d161-44fd-99a9-4a719a5d1382
+		sourceLineageTag: version
+		summarizeBy: sum
+		sourceColumn: version
+
+		annotation SummarizationSetBy = Automatic
+
+	column timestamp
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 2051d258-3167-44d0-86a1-4f2263fc3846
+		sourceLineageTag: timestamp
+		summarizeBy: none
+		sourceColumn: timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column operation
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8c249a75-ce25-40a4-bb6d-f6a3e5bcce50
+		sourceLineageTag: operation
+		summarizeBy: none
+		sourceColumn: operation
+
+		annotation SummarizationSetBy = Automatic
+
+	column insertadas
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 761d8aa0-3c9e-402a-996f-e37340f183e1
+		sourceLineageTag: insertadas
+		summarizeBy: none
+		sourceColumn: insertadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column actualizadas
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 65b75ecc-03b7-419c-a063-e945283eaeed
+		sourceLineageTag: actualizadas
+		summarizeBy: none
+		sourceColumn: actualizadas
+
+		annotation SummarizationSetBy = Automatic
+
+	column filas_escritas
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 66be83f8-5938-443c-83fc-fc479a7caaa1
+		sourceLineageTag: filas_escritas
+		summarizeBy: none
+		sourceColumn: filas_escritas
+
+		annotation SummarizationSetBy = Automatic
+
+	partition log_cargas = entity
+		mode: directLake
+		source
+			entityName: log_cargas
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

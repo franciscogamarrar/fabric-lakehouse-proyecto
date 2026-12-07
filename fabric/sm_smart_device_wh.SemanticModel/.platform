@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_smart_device_wh"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6ff89b8d-3ef8-b235-448c-46e80bd571ca"
+  }
+}

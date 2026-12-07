@@ -1,0 +1,55 @@
+table dim_category
+	lineageTag: e244a21b-31e6-43c4-9071-77e5fabcc767
+	sourceLineageTag: [dbo].[dim_category]
+
+	column Category_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b1ef8fa6-2bca-4084-b931-95f3107cb12d
+		sourceLineageTag: Category_ID
+		summarizeBy: none
+		sourceColumn: Category_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Device_Category
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5a87e94b-8281-4329-8374-0abcfde78d88
+		sourceLineageTag: Device_Category
+		summarizeBy: none
+		sourceColumn: Device_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ingestion_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 4319ed0e-866b-40cf-9255-fb0817dcdc48
+		sourceLineageTag: Ingestion_date
+		summarizeBy: none
+		sourceColumn: Ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_date
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6abd0493-cf98-4cda-9598-67f00ff848db
+		sourceLineageTag: file_date
+		summarizeBy: none
+		sourceColumn: file_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_category = entity
+		mode: directLake
+		source
+			entityName: dim_category
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

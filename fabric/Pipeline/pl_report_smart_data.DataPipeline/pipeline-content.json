@@ -1,0 +1,61 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "PBISemanticModelRefresh",
+        "typeProperties": {
+          "method": "POST",
+          "groupId": "00000000-0000-0000-0000-000000000000",
+          "datasetId": "6ff89b8d-3ef8-b235-448c-46e80bd571ca",
+          "commitMode": "Transactional",
+          "objects": [
+            {
+              "table": "dim_connectivity"
+            },
+            {
+              "table": "dim_brand"
+            },
+            {
+              "table": "dim_category"
+            },
+            {
+              "table": "dim_camera"
+            },
+            {
+              "table": "dim_oprating_system"
+            },
+            {
+              "table": "fact_device"
+            },
+            {
+              "table": "dim_date"
+            },
+            {
+              "table": "dim_model"
+            },
+            {
+              "table": "dim_display"
+            },
+            {
+              "table": "dim_physical_spec"
+            }
+          ],
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": {
+          "connection": "3beb5fb0-3b60-4655-8578-8c2569aefd68"
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sm refresh report",
+        "dependsOn": []
+      }
+    ]
+  }
+}

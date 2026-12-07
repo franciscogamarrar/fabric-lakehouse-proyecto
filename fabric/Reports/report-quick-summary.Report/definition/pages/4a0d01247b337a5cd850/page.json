@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "4a0d01247b337a5cd850",
+  "displayName": "Page 1",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "autoPageGenerationConfig": {
+    "selectedFields": [
+      {
+        "Column": {
+          "Expression": {
+            "SourceRef": {
+              "Entity": "dim_connectivity"
+            }
+          },
+          "Property": "Bluetooth"
+        }
+      },
+      {
+        "Aggregation": {
+          "Expression": {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "fact_device"
+                }
+              },
+              "Property": "Device_ID"
+            }
+          },
+          "Function": 5
+        }
+      }
+    ],
+    "visualContainerConfigurations": [
+      {
+        "name": "0c93341dead00b8adbd0",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "dim_connectivity"
+                }
+              },
+              "Property": "Bluetooth"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_device"
+                    }
+                  },
+                  "Property": "Device_ID"
+                }
+              },
+              "Function": 5
+            }
+          }
+        ]
+      },
+      {
+        "name": "7030dbae3b041bf9a265",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "dim_connectivity"
+                }
+              },
+              "Property": "sim_card_slot"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_device"
+                    }
+                  },
+                  "Property": "Device_ID"
+                }
+              },
+              "Function": 5
+            }
+          }
+        ]
+      },
+      {
+        "name": "d8a014faa7f966025569",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "dim_connectivity"
+                }
+              },
+              "Property": "usb_connector"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_device"
+                    }
+                  },
+                  "Property": "Device_ID"
+                }
+              },
+              "Function": 5
+            }
+          }
+        ]
+      },
+      {
+        "name": "2d2890fc2b174e46b909",
+        "fields": [
+          {
+            "Column": {
+              "Expression": {
+                "SourceRef": {
+                  "Entity": "dim_connectivity"
+                }
+              },
+              "Property": "usb"
+            }
+          },
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_device"
+                    }
+                  },
+                  "Property": "Device_ID"
+                }
+              },
+              "Function": 5
+            }
+          }
+        ]
+      },
+      {
+        "name": "0b00129419b5fe8b1cad",
+        "fields": []
+      },
+      {
+        "name": "7f0f400c1d3475944a9f",
+        "fields": []
+      },
+      {
+        "name": "cb1c104bd6a683f9aa5c",
+        "fields": []
+      },
+      {
+        "name": "13d40eff7147555479b8",
+        "fields": []
+      },
+      {
+        "name": "ea290e9c6cc672a9d8e2",
+        "fields": []
+      },
+      {
+        "name": "daa7d51083895d6fa6a9",
+        "fields": []
+      },
+      {
+        "name": "cb491a5a6ccc882afdf5",
+        "fields": []
+      },
+      {
+        "name": "7b5cae1d0e32d8aee8c2",
+        "fields": [
+          {
+            "Aggregation": {
+              "Expression": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_device"
+                    }
+                  },
+                  "Property": "Device_ID"
+                }
+              },
+              "Function": 5
+            }
+          }
+        ]
+      },
+      {
+        "name": "933df8b14448e97b4f24",
+        "fields": []
+      }
+    ],
+    "layout": {
+      "related": {
+        "version": 1
+      }
+    }
+  }
+}

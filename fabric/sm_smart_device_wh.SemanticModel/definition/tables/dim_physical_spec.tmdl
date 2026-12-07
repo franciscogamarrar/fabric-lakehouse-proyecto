@@ -1,0 +1,115 @@
+table dim_physical_spec
+	lineageTag: ab422999-8f30-4206-928d-93c288de1b4e
+	sourceLineageTag: [dbo].[dim_physical_spec]
+
+	column physical_spec_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 922d10ed-e216-4669-85ea-393d472fdfca
+		sourceLineageTag: physical_spec_ID
+		summarizeBy: none
+		sourceColumn: physical_spec_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column width
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5e932b3a-3089-4d75-99f3-e69dcd26d214
+		sourceLineageTag: width
+		summarizeBy: none
+		sourceColumn: width
+
+		annotation SummarizationSetBy = Automatic
+
+	column height
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: ba684e3c-e06a-426a-a14b-c8443159dc49
+		sourceLineageTag: height
+		summarizeBy: none
+		sourceColumn: height
+
+		annotation SummarizationSetBy = Automatic
+
+	column depth
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 5368729b-a5fc-47c9-917f-19ce0cfa7cf8
+		sourceLineageTag: depth
+		summarizeBy: none
+		sourceColumn: depth
+
+		annotation SummarizationSetBy = Automatic
+
+	column mass
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 3f9a8b20-a07b-410a-8b5a-7632a7296fd7
+		sourceLineageTag: mass
+		summarizeBy: none
+		sourceColumn: mass
+
+		annotation SummarizationSetBy = Automatic
+
+	column ram_capacity
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 197dc92b-967b-43de-9382-b28556245771
+		sourceLineageTag: ram_capacity
+		summarizeBy: none
+		sourceColumn: ram_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column controller
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 6c58a2ba-9558-4791-b180-99e76b38a744
+		sourceLineageTag: controller
+		summarizeBy: none
+		sourceColumn: controller
+
+		annotation SummarizationSetBy = Automatic
+
+	column battery_capacity
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 32f4c187-8d11-4bde-b5ce-e7dc350e76e9
+		sourceLineageTag: battery_capacity
+		summarizeBy: none
+		sourceColumn: battery_capacity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ingestion_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 588c7644-635d-4769-908b-461914b1f93d
+		sourceLineageTag: Ingestion_date
+		summarizeBy: none
+		sourceColumn: Ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_date
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: c32d41b2-b137-45ce-8dce-a834412f88d0
+		sourceLineageTag: file_date
+		summarizeBy: none
+		sourceColumn: file_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_physical_spec = entity
+		mode: directLake
+		source
+			entityName: dim_physical_spec
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

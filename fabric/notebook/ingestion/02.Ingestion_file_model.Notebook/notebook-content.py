@@ -185,7 +185,7 @@ from pyspark.sql.functions import  lit
 
 model_final_df=add_ingestion_date(model_renamed_df)\
             .withColumn("Enviroment", lit(p_environment)) \
-            .withColumn("File_date", lit(p_file_date))
+            .withColumn("file_date", lit(p_file_date))
 
 # METADATA ********************
 
@@ -212,7 +212,7 @@ model_final_df=add_ingestion_date(model_renamed_df)\
 
 # CELL ********************
 
-model_final_df.write.format("delta").mode("overwrite").saveAsTable("model")
+model_final_df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable("model")
 
 # METADATA ********************
 

@@ -4,7 +4,7 @@ CREATE TABLE [dbo].[dim_model] (
     [Model]          VARCHAR (8000) NULL,
     [Code_name]      VARCHAR (8000) NULL,
     [Ingestion_date] DATETIME2 (6)  NULL,
-    [File_date]      VARCHAR (8000) NULL
+    [file_date]      VARCHAR (8000) NULL
 );
 
 

@@ -1,0 +1,36 @@
+relationship 8083385f-dbff-de4e-b603-b265406d82c8
+	fromColumn: dim_model.Category_ID
+	toColumn: dim_category.Category_ID
+
+relationship 5038e331-77b3-a548-8ae8-1e5192b43d16
+	fromColumn: fact_device.Brand_ID
+	toColumn: dim_brand.Brand_ID
+
+relationship a434e2de-5712-2aab-5a37-01e44491476f
+	fromColumn: fact_device.Camera_ID
+	toColumn: dim_camera.Camera_ID
+
+relationship 198a4e45-2428-e7c5-e821-2471e4b16cf5
+	fromColumn: fact_device.OS_ID
+	toColumn: dim_oprating_system.os_id
+
+relationship 3e20ec8c-1a8c-07aa-e814-d2b72756c25c
+	fromColumn: fact_device.Connectivity_ID
+	toColumn: dim_connectivity.Connectivity_ID
+
+relationship d9d7807f-126d-1f4f-b7a7-a87dc7b87946
+	fromColumn: fact_device.Display_ID
+	toColumn: dim_display.Display_ID
+
+relationship d96a6b11-c400-4313-4bf2-517146ba0f1d
+	fromColumn: fact_device.Model_ID
+	toColumn: dim_model.Model_ID
+
+relationship 88c733e5-e87f-f6ea-3b2c-11617a8efc68
+	fromColumn: fact_device.Physical_Spec_ID
+	toColumn: dim_physical_spec.physical_spec_ID
+
+relationship e6082559-3844-9be7-63b7-6d6e076f6e4f
+	fromColumn: fact_device.Released_Announced
+	toColumn: dim_date.fecha
+

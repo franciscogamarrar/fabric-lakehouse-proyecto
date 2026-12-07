@@ -1,0 +1,154 @@
+table fact_device
+	lineageTag: e3b7d3e7-2ee6-4a9e-b598-bead9a0581eb
+	sourceLineageTag: [dbo].[fact_device]
+
+	column Device_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 3334fdce-9527-4635-ba54-2af7dd9f919e
+		sourceLineageTag: Device_ID
+		summarizeBy: count
+		sourceColumn: Device_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 50797b0d-77ab-454e-9f18-324d42810d33
+		sourceLineageTag: Brand_ID
+		summarizeBy: none
+		sourceColumn: Brand_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 8ff651fc-4045-4286-9ccf-090f6056a3ec
+		sourceLineageTag: Model_ID
+		summarizeBy: none
+		sourceColumn: Model_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Display_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2b3c09f7-6b3f-4c6c-b782-ff87de7d2dae
+		sourceLineageTag: Display_ID
+		summarizeBy: none
+		sourceColumn: Display_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Camera_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 20a77175-df61-4f3e-b72e-43220ebf587e
+		sourceLineageTag: Camera_ID
+		summarizeBy: none
+		sourceColumn: Camera_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Connectivity_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 2e902c8e-59ff-41fd-8fc6-af5f6296c38b
+		sourceLineageTag: Connectivity_ID
+		summarizeBy: none
+		sourceColumn: Connectivity_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OS_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bc4ad405-1765-450b-9eb7-ba59d6f28138
+		sourceLineageTag: OS_ID
+		summarizeBy: none
+		sourceColumn: OS_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Physical_Spec_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a8cc8920-951c-4098-8bbc-4c91c62b9158
+		sourceLineageTag: Physical_Spec_ID
+		summarizeBy: none
+		sourceColumn: Physical_Spec_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Released_Announced
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: b4128ebd-b04f-457d-9d59-4be1f9a626d2
+		sourceLineageTag: Released_Announced
+		summarizeBy: none
+		sourceColumn: Released_Announced
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0f50eaf0-e8d9-4999-b4ec-03640823d365
+		sourceLineageTag: Status
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_updated
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 76cd59e0-cdfc-4809-806f-02f0f45a373f
+		sourceLineageTag: Status_updated
+		summarizeBy: none
+		sourceColumn: Status_updated
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ingestion_date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime2
+		lineageTag: 33ba8489-f62e-4e2f-989b-def064569a59
+		sourceLineageTag: Ingestion_date
+		summarizeBy: none
+		sourceColumn: Ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column file_date
+		dataType: string
+		sourceProviderType: varchar(2048)
+		lineageTag: a68d55b2-8ad3-4707-9c92-6c4190788afd
+		sourceLineageTag: file_date
+		summarizeBy: none
+		sourceColumn: file_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_device = entity
+		mode: directLake
+		source
+			entityName: fact_device
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+
