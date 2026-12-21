@@ -1,0 +1,47 @@
+id: smart-device
+name: Smart_Device
+version: 1.0.0
+services:
+  auth:
+    enabled: true
+    fabric:
+      enabled: true
+      externalEntraExchange: true
+    password:
+      enabled: false
+    allowedRedirectUris:
+      - http://localhost:5173
+      - http://localhost:5175
+      - http://127.0.0.1:5175
+      - http://localhost:5174
+      - http://127.0.0.1:5174
+      - https://glad-wood-7d1f7cb1dc-brazilsouth.webapp.fabricapps.net
+      - https://magic-field-dd661265c3-brazilsouth.webapp.fabricapps.net
+  data:
+    enabled: false
+    path: packages/data
+    buildCommand: npm run build
+  staticHosting:
+    enabled: true
+    path: packages/frontend
+    folder: dist
+    buildCommand: npm run build:fabric
+    indexDocument: index.html
+    assetAccess: protected
+    embedded:
+      only: false
+  storage:
+    enabled: false
+  functions:
+    enabled: false
+connectors:
+  - name: smartdevice
+    type: fabric-semanticmodel
+    config:
+      workspaceId: 0989e84d-4c4c-41e6-9818-98a2b98f0d0a
+      itemId: 0bd571ca-46e8-448c-b235-3ef86ff89b8d
+    auth:
+      type: delegated
+    version: "1"
+    operations:
+      - name: executeQuery

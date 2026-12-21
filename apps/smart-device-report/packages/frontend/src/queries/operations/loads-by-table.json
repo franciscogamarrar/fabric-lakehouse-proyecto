@@ -1,0 +1,57 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Logged loads by table",
+  "encoding": {
+    "y": {
+      "field": "Tabla",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null,
+      "axis": {
+        "labelLimit": 200,
+        "labelOverlap": false
+      }
+    },
+    "x": {
+      "field": "Cargas",
+      "type": "quantitative",
+      "title": "Loads"
+    },
+    "tooltip": [
+      {
+        "field": "Tabla",
+        "type": "nominal",
+        "title": "Table"
+      },
+      {
+        "field": "Cargas",
+        "type": "quantitative",
+        "title": "Loads",
+        "format": ","
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "baseline": "middle"
+      },
+      "encoding": {
+        "text": {
+          "field": "Cargas",
+          "type": "quantitative",
+          "format": ","
+        }
+      }
+    }
+  ]
+}

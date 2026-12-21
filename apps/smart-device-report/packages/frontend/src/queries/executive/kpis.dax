@@ -1,0 +1,11 @@
+﻿// fact_device holds one row per device per load (file_date). The latest load is a full
+// snapshot of the catalog, so every device metric is evaluated on that load only.
+DEFINE
+    VAR LatestLoad = TREATAS({ MAX('fact_device'[file_date]) }, 'fact_device'[file_date])
+EVALUATE
+ROW(
+    "Dispositivos", CALCULATE(DISTINCTCOUNT('fact_device'[Device_ID]), LatestLoad),
+    "Marcas", CALCULATE(DISTINCTCOUNT('fact_device'[Brand_ID]), LatestLoad),
+    "Modelos", CALCULATE(DISTINCTCOUNT('fact_device'[Model_ID]), LatestLoad),
+    "Plataformas", CALCULATE(DISTINCTCOUNT('fact_device'[OS_ID]), LatestLoad)
+)

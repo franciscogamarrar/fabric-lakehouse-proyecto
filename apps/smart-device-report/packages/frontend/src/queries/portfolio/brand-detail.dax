@@ -1,0 +1,18 @@
+﻿// Latest load only: see executive/kpis.dax.
+DEFINE
+    VAR LatestLoad = TREATAS({ MAX('fact_device'[file_date]) }, 'fact_device'[file_date])
+EVALUATE
+TOPN(
+    100,
+    SUMMARIZECOLUMNS(
+        'dim_brand'[brand],
+        'dim_brand'[manufacturer],
+        LatestLoad,
+        "Dispositivos", DISTINCTCOUNT('fact_device'[Device_ID]),
+        "Modelos", DISTINCTCOUNT('fact_device'[Model_ID]),
+        "Activos", CALCULATE(DISTINCTCOUNT('fact_device'[Device_ID]), 'fact_device'[Status] = "Active"),
+        "Ultimo lanzamiento", MAX('fact_device'[Released_Announced])
+    ),
+    [Dispositivos], DESC
+)
+ORDER BY [Dispositivos] DESC

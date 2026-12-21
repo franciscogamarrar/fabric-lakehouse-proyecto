@@ -1,0 +1,12 @@
+﻿EVALUATE
+SELECTCOLUMNS(
+    TOPN(50, 'log_cargas', 'log_cargas'[timestamp], DESC),
+    "Fecha", 'log_cargas'[timestamp],
+    "Tabla", 'log_cargas'[tabla],
+    "Operacion", 'log_cargas'[operation],
+    "Version", 'log_cargas'[version],
+    "Insertadas", 'log_cargas'[insertadas],
+    "Actualizadas", 'log_cargas'[actualizadas],
+    "Filas escritas", 'log_cargas'[filas_escritas]
+)
+ORDER BY [Fecha] DESC

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Devices launched by year",
+  "mark": {
+    "type": "bar",
+    "cornerRadiusTopLeft": 2,
+    "cornerRadiusTopRight": 2
+  },
+  "encoding": {
+    "x": {
+      "field": "Anio",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": -45,
+        "labelOverlap": "parity"
+      }
+    },
+    "y": {
+      "field": "Dispositivos",
+      "type": "quantitative",
+      "title": "Devices"
+    },
+    "tooltip": [
+      {
+        "field": "Anio",
+        "type": "ordinal",
+        "title": "Year"
+      },
+      {
+        "field": "Dispositivos",
+        "type": "quantitative",
+        "title": "Devices",
+        "format": ","
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Devices by status",
+  "mark": {
+    "type": "arc",
+    "innerRadius": 55
+  },
+  "encoding": {
+    "theta": {
+      "field": "Dispositivos",
+      "type": "quantitative"
+    },
+    "color": {
+      "field": "Estado",
+      "type": "nominal",
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "Estado",
+        "type": "nominal",
+        "title": "Status"
+      },
+      {
+        "field": "Dispositivos",
+        "type": "quantitative",
+        "title": "Devices",
+        "format": ","
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+﻿EVALUATE
+SUMMARIZECOLUMNS(
+    'log_cargas'[tabla],
+    "Cargas", COUNTROWS('log_cargas'),
+    "Version", MAX('log_cargas'[version]),
+    "Ultima carga", MAX('log_cargas'[timestamp])
+)
+ORDER BY [Ultima carga] DESC

@@ -1,0 +1,10 @@
+﻿// "Retirados" uses the latest load only: see executive/kpis.dax.
+DEFINE
+    VAR LatestLoad = TREATAS({ MAX('fact_device'[file_date]) }, 'fact_device'[file_date])
+EVALUATE
+ROW(
+    "Ultima carga", MAX('log_cargas'[timestamp]),
+    "Total cargas", COUNTROWS('log_cargas'),
+    "Ultima ingesta", MAX('fact_device'[Ingestion_date]),
+    "Retirados", CALCULATE(DISTINCTCOUNT('fact_device'[Device_ID]), LatestLoad, 'fact_device'[Status] = "Recalled")
+)

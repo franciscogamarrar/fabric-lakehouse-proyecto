@@ -1,0 +1,57 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Top 15 brands by devices",
+  "encoding": {
+    "y": {
+      "field": "Marca",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null,
+      "axis": {
+        "labelLimit": 120,
+        "labelOverlap": false
+      }
+    },
+    "x": {
+      "field": "Dispositivos",
+      "type": "quantitative",
+      "title": "Devices"
+    },
+    "tooltip": [
+      {
+        "field": "Marca",
+        "type": "nominal",
+        "title": "Brand"
+      },
+      {
+        "field": "Dispositivos",
+        "type": "quantitative",
+        "title": "Devices",
+        "format": ","
+      }
+    ]
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 2
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "baseline": "middle"
+      },
+      "encoding": {
+        "text": {
+          "field": "Dispositivos",
+          "type": "quantitative",
+          "format": ","
+        }
+      }
+    }
+  ]
+}
